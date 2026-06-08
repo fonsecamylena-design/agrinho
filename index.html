@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EcoCampo | Sustentabilidade no Campo</title>
+
+<meta name="description" content="Blog sobre sustentabilidade no campo, agricultura sustentável, energia renovável e tecnologias rurais.">
+<meta name="keywords" content="sustentabilidade, agricultura, campo, energia solar, meio ambiente">
+<meta name="author" content="EcoCampo">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f7f3;
+color:#333;
+line-height:1.6;
+transition:0.4s;
+}
+
+body.dark{
+background:#121212;
+color:#f5f5f5;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.55),
+rgba(0,0,0,.55)),
+url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+color:white;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+padding:8px 12px;
+border-radius:8px;
+transition:.3s;
+}
+
+nav a:hover{
+background:rgba(255,255,255,.2);
+}
+
+.theme-btn{
+background:#4CAF50;
+border:none;
+color:white;
+padding:10px 15px;
+border-radius:30px;
+cursor:pointer;
+}
+
+.hero-content{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero-content h1{
+font-size:clamp(2.5rem,5vw,5rem);
+margin-bottom:20px;
+}
+
+.hero-content p{
+max-width:700px;
+font-size:1.2rem;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 30px;
+background:#4CAF50;
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-weight:bold;
+}
+
+.estatisticas{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:60px 10%;
+background:white;
+}
+
+body.dark .estatisticas{
+background:#1c1c1c;
+}
+
+.box{
+background:#e8f5e9;
+padding:30px;
+text-align:center;
+border-radius:15px;
+}
+
+body.dark .box{
+background:#2a2a2a;
+}
+
+.box h2{
+font-size:2.5rem;
+color:#2E7D32;
+}
+
+.container{
+padding:80px 10%;
+}
+
+.titulo{
+text-align:center;
+margin-bottom:40px;
+color:#2E7D32;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+body.dark .card{
+background:#1f1f1f;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.tag{
+display:inline-block;
+background:#4CAF50;
+color:white;
+padding:5px 12px;
+border-radius:20px;
+font-size:12px;
+margin-bottom:10px;
+}
+
+.card h3{
+margin-bottom:15px;
+}
+
+.btn-card{
+display:inline-block;
+margin-top:15px;
+padding:10px 20px;
+background:#2E7D32;
+color:white;
+text-decoration:none;
+border-radius:30px;
+}
+
+.tecnologias{
+padding:80px 10%;
+background:#fff;
+}
+
+body.dark .tecnologias{
+background:#1c1c1c;
+}
+
+.tecnologias h2{
+text-align:center;
+margin-bottom:40px;
+color:#2E7D32;
+}
+
+.tec-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.tec-card{
+background:#e8f5e9;
+padding:25px;
+border-radius:15px;
+text-align:center;
+}
+
+body.dark .tec-card{
+background:#2a2a2a;
+}
+
+.newsletter{
+padding:80px 20px;
+background:#2E7D32;
+color:white;
+text-align:center;
+}
+
+.newsletter form{
+margin-top:20px;
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.newsletter input{
+padding:15px;
+width:100%;
+max-width:320px;
+border:none;
+border-radius:30px;
+}
+
+.newsletter button{
+padding:15px 25px;
+border:none;
+background:#8BC34A;
+color:white;
+border-radius:30px;
+cursor:pointer;
+}
+
+footer{
+background:#111;
+color:white;
+padding:50px 10%;
+text-align:center;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+margin-bottom:30px;
+}
+
+.footer-grid h3{
+margin-bottom:10px;
+}
+
+.fade{
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+gap:20px;
+}
+
+.hero-content p{
+font-size:1rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero" id="inicio">
+
+<nav>
+
+<div class="logo">🌱 EcoCampo</div>
+
+<ul>
+<li><a href="#inicio">Início</a></li>
+<li><a href="#artigos">Artigos</a></li>
+<li><a href="#tecnologias">Tecnologias</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+
+<button class="theme-btn" onclick="alternarTema()">
+🌙 Tema
+</button>
+
+</nav>
+
+<div class="hero-content">
+
+<h1>Sustentabilidade no Campo</h1>
+
+<p>
+Produzir alimentos com responsabilidade é essencial para proteger
+os recursos naturais e garantir qualidade de vida para as futuras gerações.
+</p>
+
+<a href="#artigos" class="btn">
+Explorar Conteúdo
+</a>
+
+</div>
+
+</header>
+
+<section class="estatisticas fade">
+
+<div class="box">
+<h2>70%</h2>
+<p>Economia de Água</p>
+</div>
+
+<div class="box">
+<h2>85%</h2>
+<p>Redução de Resíduos</p>
+</div>
+
+<div class="box">
+<h2>100%</h2>
+<p>Compromisso Ambiental</p>
+</div>
+
+</section>
+
+<section class="container fade" id="artigos">
+
+<h2 class="titulo">Últimos Artigos</h2>
+
+<div class="grid">
+
+<article class="card">
+
+<img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80" alt="Solo">
+
+<div class="card-content">
+
+<span class="tag">Agricultura</span>
+
+<h3>Conservação do Solo</h3>
+
+<p>
+A rotação de culturas ajuda a manter a fertilidade
+e reduzir a erosão.
+</p>
+
+<a href="#" class="btn-card">Ler Mais</a>
+
+</div>
+
+</article>
+
+<article class="card">
+
+<img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80" alt="Água">
+
+<div class="card-content">
+
+<span class="tag">Recursos Hídricos</span>
+
+<h3>Irrigação Inteligente</h3>
+
+<p>
+Tecnologias modernas economizam água e aumentam a eficiência.
+</p>
+
+<a href="#" class="btn-card">Ler Mais</a>
+
+</div>
+
+</article>
+
+<article class="card">
+
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="Energia">
+
+<div class="card-content">
+
+<span class="tag">Energia</span>
+
+<h3>Energia Solar Rural</h3>
+
+<p>
+Uma alternativa limpa para reduzir custos na propriedade.
+</p>
+
+<a href="#" class="btn-card">Ler Mais</a>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+<section class="tecnologias fade" id="tecnologias">
+
+<h2>Tecnologias Sustentáveis</h2>
+
+<div class="tec-grid">
+
+<div class="tec-card">
+<h3>🚁 Drones Agrícolas</h3>
+<p>Monitoramento eficiente das plantações.</p>
+</div>
+
+<div class="tec-card">
+<h3>☀️ Energia Solar</h3>
+<p>Produção de energia limpa e renovável.</p>
+</div>
+
+<div class="tec-card">
+<h3>📡 Sensores Inteligentes</h3>
+<p>Controle preciso da irrigação e do solo.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="newsletter fade" id="contato">
+
+<h2>Receba Novidades</h2>
+
+<p>
+Cadastre-se para receber conteúdos sobre sustentabilidade no campo.
+</p>
+
+<form>
+
+<input
+type="email"
+placeholder="Digite seu e-mail"
+required>
+
+<button type="submit">
+Inscrever-se
+</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+<h3>EcoCampo</h3>
+<p>Informação e inovação para um campo sustentável.</p>
+</div>
+
+<div>
+<h3>Conteúdo</h3>
+<p>Artigos</p>
+<p>Tecnologias</p>
+<p>Guias</p>
+</div>
+
+<div>
+<h3>Contato</h3>
+<p>contato@ecocampo.com</p>
+<p>Brasil</p>
+</div>
+
+</div>
+
+<p>
+© <span id="ano"></span> EcoCampo - Todos os direitos reservados.
+</p>
+
+</footer>
+
+<script>
+
+document.getElementById("ano").textContent =
+new Date().getFullYear();
+
+function alternarTema(){
+document.body.classList.toggle("dark");
+}
+
+const elementos = document.querySelectorAll(".fade");
+
+const observador = new IntersectionObserver((entradas)=>{
+entradas.forEach((entrada)=>{
+if(entrada.isIntersecting){
+entrada.target.classList.add("show");
+}
+});
+});
+
+elementos.forEach((el)=>{
+observador.observe(el);
+});
+
+</script>
+
+</body>
+</html>
